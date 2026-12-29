@@ -1,0 +1,125 @@
+version: v0.4
+project:
+  name: "Sharp bounds for adaptive scalar measurements in convex optimal recovery"
+  description: >-
+    A record consists of a real target and a vector of exact real replies.
+    On a convex set of records we study deterministic worst-case absolute
+    error using h readings from finite menus depending on past labels.
+    Each feasible radius admits a binary plan with two fixed continuations
+    per nonfinal reading. For N = 2^(h-1) and M = 2N-1, one legal fixed path
+    has radius at most N times the adaptive radius. The full list of M
+    occurrences suffices without loss. Under unrestricted unit costs,
+    M-1 readings suffice with factor N/(N-1) for h at least two.
+    For every such h we construct a nonempty convex instance on exactly
+    M sensors with adaptive minimum 1 and fixed minima N, N/(N-1) and 1
+    at budgets h, M-1 and M. Every menu tree permitting radius 1 on this
+    instance contains a winning plan with N distinct orders and every
+    label exactly once. The proof includes attainment when a nonnegative
+    finite radius is feasible and the equivalence of fixed fiber diameter
+    and scalar estimation. The manuscript explains the passage from
+    transcript algorithms to the formal recursive feasibility predicate.
+  authors: ["Amos Poznanski"]
+  responsible_maintainers: ["Amos Poznanski"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NA, math.OC]
+sources:
+  - title: Sharp bounds for adaptive scalar measurements in convex optimal recovery
+    type: paper
+    authors: ["Amos Poznanski"]
+    relationship: formalizes
+    note: >-
+      Accompanying manuscript in paper/Scalar_Recovery.tex and paper/Scalar_Recovery.pdf.
+      The two main theorems use the radius convention and the finite-menu formulation
+      specified in Sections 1 and 2. See the formal correspondence in Section 5.
+  - title: Sharp feedback bounds for prescribed scalar measurements
+    type: other
+    relationship: adapts
+    note: >-
+      Unpublished mathematical audit XL_NA15_NA16_Audit_Math.md, 29 December 2026,
+      Sections 1, 2, 4 and 5. The price inequalities and mass example are from that
+      note. The binary proof and the general sequence of gains are developed here.
+      A source fingerprint and explanation are in REVIEW.md.
+  - title: How many different sensor sequences does optimal feedback need?
+    type: other
+    relationship: adapts
+    note: >-
+      Private note XL_NA15_NA16_Mathematics.md, 29 December 2026.
+      Earlier support bound with a restricted lower example. REVIEW.md records
+      the differences. No scoring or panel result is being filed here.
+  - title: Quadrature formulas for convex classes of functions
+    authors: ["Erich Novak"]
+    type: paper
+    relationship: background
+    note: "Numerical Integration IV (1993), 283–296, Section 5, Examples 2 and 3."
+  - title: On the power of adaption and randomization
+    authors: ["David Krieg", "Erich Novak", "Mario Ullrich"]
+    type: paper
+    relationship: background
+    note: "https://doi.org/10.1017/fms.2025.10101, Theorem 6.4. The admissible information assumption differs."
+  - title: First order convergence of matroids
+    type: paper
+    authors: ["František Kardoš", "Daniel Kráľ", "Anita Liebenau", "Lukáš Mach"]
+    relationship: background
+    note: "https://arxiv.org/abs/1501.06518, Proposition 3.4. Circuit bound used for context in Section 5."
+  - title: Matrices of optimal tree-depth and a row-invariant parameterized algorithm for integer programming
+    type: paper
+    authors: ["Timothy F. Chan", "Jacob W. Cooper", "Martin Koutecký", "Daniel Kráľ", "Kristýna Pekárková"]
+    relationship: background
+    note: "https://arxiv.org/abs/1907.06688, Theorem 1. The circuit comparison is informal."
+related_formalizations:
+  - id: "XL_NA15_NA16_Lean4.zip"
+    relationship: other
+    note: >-
+      Earlier unpublished component checks in Compression.lean, Deletion.lean
+      and Score.lean. An audit also checked arithmetic in Review.lean.
+      This standalone implementation replaces those reductions. None is imported.
+status:
+  scope: "Seven results over real records. All compared solution proofs are complete."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Lake, Comparator, Python, SciPy, Git and LaTeX."
+      prompting_notes: >-
+        Amos Poznanski directed the research on adaptive information and requested
+        adversarial review, complete formal proofs and preparation of this paper and project.
+    - method: other
+      tool_setup: >-
+        XL-NA15 and XL-NA16 used QFON to generate experimental scoring rules.
+        The model supplied no theorem, hypothesis or proof in this filing.
+        An independent implementation used HiGHS and exact rational arithmetic
+        to check finite fixed-budget examples.
+  notes: >-
+    Codex produced the analysis, proof design, code, tests and manuscript.
+    The mathematical audit introduced the quantitative bounds. The formal
+    development here replaces its global projection argument by a binary
+    interval argument and proves the full lower examples recursively.
+fidelity:
+  divergences: >-
+    The formal model uses records, nonempty feasible radii for attainment,
+    and k+1 readings. It counts positions with multiplicity before deduplication.
+    The algorithm interpretation, padding of early stops, compactness,
+    conversion of units, examples with relaxed assumptions, circuit comparison
+    and numerical computations are written or external arguments.
+review:
+  status: self-assessed
+  notes: >-
+    Adversarial mathematical and computational checks by the same AI assistant.
+    Local Lean proof checking and six-kernel Comparator replay on exports
+    without Bubblewrap isolation. An offline Lake build reproduced the two exports.
+    No human peer review, remote verification or priority determination is claimed.
+alignment:
+  namespace: Recovery
+  statements:
+    - {source: "Section 2, equation (2)", lean: Recovery.decoder, module: Solution, status: proved}
+    - {source: "Lemma 3", lean: Recovery.attainment, module: Solution, status: proved}
+    - {source: "Theorem 1, binary feasibility", lean: Recovery.compress, module: Solution, status: proved}
+    - {source: "Theorem 1, counts and prices at h and M", lean: Recovery.compressionAndPrice, module: Solution, status: proved}
+    - {source: "Theorem 1, budget M-1", lean: Recovery.oneLess, module: Solution, status: proved}
+    - {source: "Theorem 2, four minima and convex model", lean: Recovery.sharp, module: Solution, status: proved}
+    - {source: "Theorem 2, restricted menu support", lean: Recovery.support, module: Solution, status: proved}

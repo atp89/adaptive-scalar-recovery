@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Recovery.decoder",
+    "Recovery.attainment",
+    "Recovery.compress",
+    "Recovery.compressionAndPrice",
+    "Recovery.oneLess",
+    "Recovery.sharp",
+    "Recovery.support"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

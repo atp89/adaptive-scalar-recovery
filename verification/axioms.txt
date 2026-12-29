@@ -1,0 +1,7 @@
+'Recovery.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.compressionAndPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.oneLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recovery.support' depends on axioms: [propext, Classical.choice, Quot.sound]

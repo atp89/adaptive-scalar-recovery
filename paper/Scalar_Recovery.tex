@@ -1,0 +1,584 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14314A}
+\definecolor{sea}{HTML}{096260}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Sharp bounds for adaptive scalar measurements in convex optimal recovery},pdfauthor={Amos Poznanski}}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ttt}[1]{\texttt{\small #1}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A.~Poznanski}
+\fancyhead[R]{\small\color{ink}Adaptive scalar measurements}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp bounds for adaptive scalar measurements\\[4pt]
+in convex optimal recovery\par}
+\vspace{11pt}
+{\large Amos Poznanski\par}
+\vspace{4pt}
+{\small 29 December 2026}
+\end{center}
+\begin{abstract}
+A deterministic algorithm estimates a real target from a prescribed library of
+scalar measurements. Assume the joint set of targets and replies is convex.
+We prove that every attainable worst-case accuracy with $h$ readings can be
+achieved by a binary plan. After each reading the algorithm chooses between
+two fixed continuation plans, using the full transcript. Write $N=2^{h-1}$
+and $M=2N-1$. Some legal fixed order of $h$ readings has error at most $N$
+times the adaptive error. With unrestricted purchases at unit cost, $M$
+fixed readings suffice without loss and $M-1$ suffice with factor
+$N/(N-1)$ for $h\ge2$. One family of compact polytopes attains all three
+bounds simultaneously. Every optimal policy on these instances needs
+at least $N$ distinct orders and all $M$ sensors. The proof uses the
+intersection property of intervals and two averaging arguments.
+\end{abstract}
+
+\section{The cost of deciding what to measure}
+Suppose that a first measurement tells us which of two instruments has the
+smaller error. A fixed design must decide which instrument to buy without
+seeing that reading. How large can this disadvantage become after several
+decisions? There are two ways to price the disadvantage. One can keep the
+budget fixed and compare errors, or ask how many fixed measurements recover
+the adaptive accuracy. Here both questions have sharp answers in the same model.
+
+Let $I$ be a library of labels. A record $x=(t(x),(y_i(x))_{i\in I})$
+gives a real target and one real reading for each label. The unknown record
+belongs to a nonempty convex set $P\subseteq\R\times\R^I$. For instance,
+affine observations and an affine target on a convex class give such a set
+by taking the joint image. Correlated errors can be part of the unknown
+record. A repeated label always returns the same value.
+
+After a sequence of labels, a finite menu prescribes the allowable next
+labels. The menu depends only on the past labels. The decision within it
+may depend on every reply so far. We consider deterministic algorithms and
+worst-case absolute error. All paths have $h\ge1$ readings, with nonempty
+menus until the horizon. An early stop can be padded with an ignored
+extension or, at a dead end, a dummy constant reading. Dummy readings are
+discarded when counting physical sensors. No restriction is imposed on the
+complexity or measurability of a decision or decoder.
+
+Write $T_h$ for the least adaptive radius and $B_h$ for the least radius
+of a fixed legal order, each with an arbitrary final decoder. We assume
+some adaptive algorithm has finite radius. In the unit-cost setting
+$B_m$ allows \emph{any} list of at most $m$ labels. Repetitions cost one
+reading each and give no extra information. The unit-cost convention applies
+whenever two different budgets are compared.
+
+The following values preview the exact examples. Units are chosen
+so that the adaptive radius equals one.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$h$ & Orders $N$ & Sensors $M$ & $T_h$ & $B_h$ & $B_{M-1}$ & $B_M$\\
+\midrule
+2 & 2 & 3  & 1 & 2 & 2 & 1\\
+3 & 4 & 7  & 1 & 4 & $4/3$ & 1\\
+4 & 8 & 15 & 1 & 8 & $8/7$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\begin{theorem}[Binary support and fixed prices]\label{th:upper}
+Set $k=h-1$, $N=2^k$ and $M=2N-1$.
+At every feasible radius $r$ there is a plan with one root label and
+at most two prescribed continuations after each nonfinal reading.
+Its $j$th layer has at most $2^{j-1}$ occurrences. At most $N$ distinct
+ordered lists and $M$ distinct labels suffice. An optimal plan exists and
+one of its legal paths as a fixed design satisfies
+\[
+                        B_h\le N T_h .
+\]
+Under unit costs,
+\[
+                 B_M\le T_h,\qquad
+                 (N-1) B_{M-1}\le N T_h \quad (h\ge2).
+\]
+\end{theorem}
+
+\begin{theorem}[Simultaneous sharpness]\label{th:sharp}
+For each $h\ge2$ there is a compact convex polytope with $M$ available
+coordinate readings, in any order, such that
+\begin{equation}\label{eq:prices}
+       T_h=1,\qquad B_h=N,\qquad B_{M-1}=\frac{N}{N-1},\qquad B_M=1 .
+\end{equation}
+Every optimal adaptive policy uses the entire library across its runs
+and realizes at least $N$ different ordered lists.
+\end{theorem}
+
+\noindent
+These bounds count sensor identities and ordered label sequences. The set
+of real transcripts can be infinite. In particular, branching between two continuation plans
+does not quantize the information available to the decoder.
+At $h=1$ the first label is fixed and $T_1=B_1$. With no readings the
+best constant estimate has radius half the target diameter.
+
+\subsection*{Related work}
+Novak's examples for convex classes already demonstrate a benefit of
+adaptive quadrature, including a two-reading separation and a coordinate
+sum on a tree with a budget one short of the ambient dimension
+\cite[Section 5, Examples 2 and 3]{novak93}. His work on recovery and
+widths treats the choice of information class explicitly \cite{novak95}.
+The distinction matters here. An unrestricted linear query can recover
+a linear scalar target in one step. Theorem~6.4 of Krieg, Novak and
+Ullrich \cite{knu} imposes an inclusion of target-induced norming
+functionals in the information class. An arbitrary prescribed library
+need not satisfy it. Their subsequent comparison for nonsymmetric convex
+sets uses arbitrary continuous linear measurements \cite{knu2}.
+
+There is also a combinatorial precedent for exponential counts. The
+circuit bound in \cite[Proposition 3.4]{kardos} and the connection between
+branch-depth and dual tree-depth in \cite[Theorem 1]{chan} control the
+size of minimal linear dependences with shallow support. Section~\ref{sec:context}
+describes the overlap. Our statements concern realizable decisions,
+their error, and a single family attaining both error and support bounds.
+
+\section{Binary plans at the exact error threshold}\label{sec:binary}
+For an order $p$ write $x\sim_p x'$ when the two records agree on every
+label in $p$. A fixed order works at radius $r$ precisely when
+\begin{equation}\label{eq:diam}
+ x,x'\in P,\quad x\sim_p x' \quad\Longrightarrow\quad t(x)-t(x')\le 2r .
+\end{equation}
+The forward implication follows by comparing the common estimate to both
+targets. Conversely, on a nonempty fiber take the supremum of $t(x)-r$
+over its records. It lies in every interval $[t(x)-r,t(x)+r]$ by
+\eqref{eq:diam}. This argument uses completeness of $\R$ and needs no
+extremal records. Empty fibers impose no condition.
+
+Let $P_{i,z}=\{x\in P:y_i(x)=z\}$. With one reading left, feasibility
+means that \eqref{eq:diam} holds for some permitted singleton. With more
+readings left, some permitted $i$ must have feasible continuation on
+each $P_{i,z}$, with the menu updated by $i$. These rules define the
+predicate $\mathrm{Win}$ by backward induction. They are exactly the
+algorithmic requirement. One direction restricts an algorithm to a
+given reply. In the other direction, choose one feasible continuation
+at each reply. A deterministic tie rule suffices. We take empty
+subproblems as feasible when a legal completion exists.
+
+\begin{lemma}[Attainment]\label{lem:closed}
+If a finite radius is feasible, the infimum of feasible nonnegative
+radii is feasible.
+\end{lemma}
+\begin{proof}
+Suppose that for every $b>r$ there is a feasible radius below $b$.
+Some first label permits this for every such $b$. Otherwise each of
+the finitely many labels would supply an excluding bound $b_i>r$,
+and their minimum gives a contradiction. At one remaining reading,
+any violation of \eqref{eq:diam} excludes all radii below half its gap.
+At greater depth fix the selected label and any reply. Its remaining
+subproblem has the same approximation property at $r$, hence is feasible
+there by induction. Apply this statement to the infimum.
+\end{proof}
+
+A binary plan of height one is a last reading. A taller plan is a label
+$i$ and two legal child plans $A,B$ of the remaining height. Child
+plans may coincide. For a fixed $r$ call a last reading \emph{bad} on
+$P$ if a pair violates \eqref{eq:diam}. Recursively set
+\begin{equation}\label{eq:bad}
+ \mathrm{Bad}((i,A,B),P)
+ \iff \exists z\in\R\quad
+ \mathrm{Bad}(A,P_{i,z})\ \land\ \mathrm{Bad}(B,P_{i,z}).
+\end{equation}
+By induction a plan succeeds precisely when it is not bad. In particular,
+if both children fail at the same reply, the two failures may use
+different pairs of records. A successful plan can be implemented by
+choosing the first successful child, retaining all past replies.
+
+\begin{lemma}[Intervals of bad replies]\label{lem:intervals}
+For a fixed child plan $A$ and first measurement $i$, the set
+$J_A=\{z:\mathrm{Bad}(A,P_{i,z})\}$ is an interval, possibly empty
+or unbounded. Its endpoints need not belong to it.
+\end{lemma}
+\begin{proof}
+More generally, suppose $a,b\ge0$, $a+b=1$ and $aU+bV\subseteq W$.
+If a plan is bad on both $U$ and $V$, it is bad on $W$. At a last
+reading orient the two violating pairs so that each target gap is
+strictly greater than $2r$. Mix corresponding endpoints. The new
+readings agree and the oriented gap is still strictly greater than
+$2r$. At an internal node combine the two bad replies with the same
+weights. In the resulting fiber both children are bad by induction.
+Apply this fact with $U=P_{i,z}$, $V=P_{i,z'}$ and
+$W=P_{i,az+bz'}$, using convexity.
+\end{proof}
+
+\begin{proof}[Proof of binary compression in Theorem~\ref{th:upper}]
+Induct on the remaining height. The singleton case follows from
+\eqref{eq:diam}. Fix a feasible first label $i$. For every reply $z$
+there is some successful child plan by the induction hypothesis.
+Thus the intersection of all $J_A$ is empty. The family of child
+plans is finite, by the finite menus and finite height.
+
+A finite family of intervals with empty intersection has a disjoint
+pair, allowing an empty member to be paired with itself. To see this
+without endpoint conventions, three pairwise intersecting intervals
+contain the median of three pairwise witnesses. Replacing two intervals
+by their intersection therefore preserves pairwise intersection with
+each remaining member. Induction now gives the assertion.
+
+Choose $A,B$ with $J_A\cap J_B=\varnothing$. Equation~\eqref{eq:bad}
+gives a successful parent. Conversely a successful plan implements
+a feasible algorithm. The binary tree has $2^{j-1}$ positions on level
+$j$, whence the two counts. Lemma~\ref{lem:closed} permits $r=T_h$.
+\end{proof}
+
+\section{Averaging indistinguishable pairs}\label{sec:averaging}
+Fix a successful plan at radius $r$. Enumerate its $N$ terminal
+\emph{occurrences}, allowing repeated orders. For the input record $c$,
+let $j$ be the terminal occurrence selected by a deterministic
+implementation. Every record agreeing with $c$ on that path takes
+the same decisions. The decoder must therefore be valid for all
+records on that fiber.
+
+\begin{proof}[Proof of the price bounds in Theorem~\ref{th:upper}]
+Suppose no terminal order works at radius $Nr$. For each occurrence $i$
+take a pair $x_i^+,x_i^-$ indistinguishable on its order with
+$t(x_i^+)-t(x_i^-)>2Nr$. Put
+\[
+              c=\frac1N\sum_{i=1}^{N}x_i^+ .
+\]
+Run the plan on $c$ and let $j$ be its chosen occurrence.
+Replace $x_j^+$ by $x_j^-$ in this average. The resulting record
+agrees with $c$ on path $j$, yet its target is smaller by more than
+$2r$. This contradicts success. Thus a single legal path works at
+radius $Nr$, even in the presence of order restrictions.
+
+A fixed list of the $M$ sensor occurrences determines the whole
+transcript, proving the simulation bound under unit costs. Now
+assume $N>1$ and suppose every list of length at most $M-1$ fails at
+radius $Nr/(N-1)$. For each terminal occurrence $i$ omit its last
+position from the preorder list of the whole tree. Choose a violating
+pair agreeing on the remainder with gap greater than $2Nr/(N-1)$.
+A repeated physical label still occurs wherever its other copies
+remain. Form the same average $c$ and follow the plan to occurrence $j$.
+This time replace \emph{every} summand except $x_j^+$ by the corresponding lower
+endpoint. Every changed pair agrees on every position of the chosen
+path, since its omitted position belongs to a different terminal.
+The decrease exceeds
+\[
+                \frac{N-1}{N}\,\frac{2Nr}{N-1}=2r ,
+\]
+again a contradiction. Take $r=T_h$.
+\end{proof}
+
+\noindent
+These arguments require only convexity and exact equality on bought
+coordinates. In particular they allow $r=0$. They give no license
+to pool mutually exclusive queries in a model that forbids such
+purchases.
+
+
+\section{A family attaining every bound}\label{sec:construction}
+Take a complete binary tree with $k$ internal decisions along each
+path and $N=2^k$ leaves. Every node has its own scalar sensor. Fix a
+sequence of real coefficients $C_j\ge N$ for $j\ge0$. At an internal node
+with $j+1$ decisions remaining, denote its reading by $z$. Pass a width
+$w$ and a local target $u$ down the tree by the rule
+\begin{equation}\label{eq:split}
+ (w,u)\quad\longmapsto\quad
+ \begin{cases}
+ (w+z,\ u+C_jz)&\text{on the left},\\
+ (w-z,\ u+C_jz)&\text{on the right}.
+ \end{cases}
+\end{equation}
+At a leaf the final reading $y$ satisfies $\abs{y-u}\le w$.
+Start at $(1,t)$ with $\abs t\le N$. The target of recovery is $t$.
+All the readings are coordinates of one record, and any subset may be
+bought in any order. The local targets and widths are auxiliary affine
+expressions determined by the record.
+
+The leaf inequalities force all leaf widths to be nonnegative. Every
+parent width is the mean of its child widths, so all node widths are
+nonnegative, $\abs z\le w$, and a width at depth $j$ is at most $2^j$.
+The target box then bounds all readings. The finitely many closed linear
+inequalities define a compact convex polytope containing the zero record.
+Both children acquire the same target shift. This lets one unread selector mask many terminal readings.
+
+\subsection{Adaptive and full-information errors}
+Read the root, go to the child of smaller width and repeat. The width
+never increases, so the final width is at most one. Read its terminal
+coordinate and subtract all the known target shifts. This takes $k+1$
+readings and gives radius at most one. Conversely, $t=\pm1$ with
+every reading zero gives the same transcript even with the whole
+library. This proves $T_h=B_M=1$.
+
+\subsection{The same budget without feedback}
+We give a recursive indistinguishability argument covering all fixed
+lists, including out-of-order queries and repetitions. For a subtree
+with $n$ internal levels, let $H_n(w,m,d;p)$ mean that there are two
+assignments of readings, feasible from initial states $(w,m+d)$ and
+$(w,m-d)$, agreeing on the whole list $p$. There is no target box
+inside the recursion. It will be imposed at the root.
+
+Three operations will be useful. With no purchases, choose zero selectors
+and report each local target at its leaves. If $0\le d\le w$, zero
+selectors and the common leaf value $m$ work for every list. If the root
+is absent, $n>0$ and $0\le d/C_{n-1}\le w$, use selectors
+$\mp d/C_{n-1}$ at the root in the two assignments. Both child targets
+now equal $m$ and all widths are nonnegative. All other selectors may be
+zero and all terminal readings equal to $m$.
+
+If the root is bought, assign the same reading $z$ to it in both
+records. It suffices to realize the two child problems independently
+with widths $w+z,w-z$, center $m+C_{n-1}z$ and the same half-gap $d$.
+Write $p_L,p_R$ for the sublists inside the two subtrees. Their lengths
+sum to at most $\abs p-1$.
+
+\begin{lemma}\label{lem:short}
+Let $w\ge1$ and $0<d\le N$. If $\abs p\le n+1$ and either
+$\abs p\le n$ or $d\le 2^n w$, then $H_n(w,m,d;p)$ holds.
+\end{lemma}
+\begin{proof}
+At $n=0$, the list is empty or $d\le w$. For $n>0$, an absent root
+is covered by the cancellation above. If the root is present and
+both sublists are nonempty, each has length at most $n-1$. Use $z=0$
+and apply induction to each. If at least one sublist is empty, send
+width zero to an empty side and $2w$ to the other, using $z=\pm w$.
+On the latter side either its length is at most $n-1$ or
+$d\le 2^{n-1}(2w)$. The induction hypothesis again applies.
+\end{proof}
+At $n=k$, $w=1$, $m=0$ and $d=N$ both root targets are allowed.
+Every fixed list of $h$ readings leaves error at least $N$. The constant
+zero estimator proves the matching upper bound.
+
+\subsection{One fewer reading than the full library}
+Set $M_n=2^{n+1}-1$. The following stronger induction propagates
+the width deficit $d-w$.
+\begin{lemma}\label{lem:delete}
+Assume $d\ge0$, $C_j\ge2$ and $\abs p<M_n$. Then
+\[
+                     2^n(d-w)\le d\quad\Longrightarrow\quad H_n(w,m,d;p).
+\]
+\end{lemma}
+\begin{proof}
+For $n=0$ the premise gives $w\ge0$ and the list is empty.
+For $n>0$ it gives $w\ge d/2$. If the root is absent, use the
+cancellation with $d/C_{n-1}\le d/2$. Otherwise, at least one child
+has fewer than $M_{n-1}$ readings, since $M_n=1+2M_{n-1}$. Give the
+other child width $d$ and the deficient child width $2w-d$ by taking
+$z=d-w$ or $w-d$. The first child can hide the entire gap using its
+width. On the second child the induction condition is exactly
+\[
+          2^{n-1}\bigl(d-(2w-d)\bigr)=2^n(d-w)\le d .
+\]
+The two child assignments agree on their purchased coordinates and
+use the same root reading, so they combine.
+\end{proof}
+For $d=N/(N-1)$, $w=1$ the premise holds with equality at the root.
+The target box contains $\pm d$ since $N\ge2$. This gives the lower
+bound on $B_{M-1}$, and Theorem~\ref{th:upper} gives the reverse
+inequality.
+
+One can also see attainment by leaving out any single terminal
+measurement. All selectors are then known. The $N$ leaf widths have
+sum $N$, so one of the $N-1$ available leaves has width at most
+$N/(N-1)$. Choose it in the decoder and subtract its shifts. The
+identity of the omitted measurement matters. Removing the root
+instead permits cancellation at $d=N$, and the constant estimate
+is optimal with error $N$.
+
+\subsection{Necessity of both counts}
+An optimal adaptive policy cannot omit a sensor from the union of
+its runs. Otherwise a single fixed list of at most $M-1$ sensors
+could simulate it, contrary to Lemma~\ref{lem:delete}. Restrict the
+menus to the prefix tree of the policy's realized orders. If it
+sometimes stops early, retain only the maximal orders and extend
+earlier stops along this tree while ignoring the extra information.
+Maximal orders shorter than $h$ may be extended arbitrarily to length
+$h$ in the unit-cost model. This adds no orders beyond one per
+maximal order. Off-transcript choices can be completed using the
+same tree.
+
+Apply binary compression inside these menus. Its $M$ positions must
+have distinct labels. A repeated label would permit simulation with
+$M-1$ purchases. Consequently the $N$ paths are distinct, since even
+their last labels are distinct. All these paths are in the restricted
+tree, so the original policy had at least $N$ distinct orders. This
+completes Theorem~\ref{th:sharp}.
+
+\section{Interpretation and checks}\label{sec:context}
+
+\subsection*{The mass representation}
+The same construction has a useful probabilistic parametrization
+with deterministic uncertainty. Let $p_\ell$ be nonnegative masses
+of sum one on the leaves. Define $Z_v$ as the mass of the left
+subtree minus that of the right subtree. For a node $v$ at depth
+$a$ let $w_v=2^a p(v)$, where $p(v)$ is its subtree mass, and
+$z_v=2^a Z_v$. This gives the two widths in \eqref{eq:split}.
+Conversely, the leaf widths divided by $N$ recover the masses
+and hence all these contrasts. For $C_j=N2^{j+1}$ and $j=k-a-1$,
+the shift at $v$ is $N^2Z_v$. Dividing the target and terminal
+readings by $N$ gives $|u|\le1$ and
+\[
+             Y_\ell=u+N\sum_{v\prec\ell}Z_v+\eta_\ell,\qquad
+             |\eta_\ell|\le p_\ell .
+\]
+The sum runs over the strict ancestors. These invertible changes of
+units recover the errors $1/N,1,1/(N-1),1/N$ in the order of
+\eqref{eq:prices}. No distribution on records is assumed.
+
+\subsection*{A small instance and two limits of the result}
+For $h=2$ take $C_0=2$. The available readings are $z,y_L,y_R$ with
+\[
+ |y_L-t-2z|\le1+z,\qquad |y_R-t-2z|\le1-z,\qquad |t|\le2 .
+\]
+Knowing $z$ selects the smaller width. If both terminals are bought
+instead, the opposite records $t=\pm2,\ z=\mp1,\ y_L=y_R=0$ agree
+on the purchased values. Dropping the common shift would change the
+answer. The average of the two unshifted terminals then has error
+at most one. This is why a construction allowing just one terminal
+purchase cannot simply be reused under unrestricted purchases.
+
+Convexity also matters. Consider three states of a selector
+$i\in\{1,2,3\}$, each paired with a target $t=\pm1$. In addition to
+the selector, channel $j$ returns $t$ for $j=i$ and zero otherwise.
+An adaptive two-reading algorithm recovers $t$ exactly. A fixed pair
+omits at least one target channel and incurs radius one. This finite
+record set is nonconvex.
+
+\subsection*{Relation to circuit counts}
+For perspective, in a compact model use the closed bad-pair condition
+with gap at least $2s$ at a level $s$ strictly above the optimum.
+Give each ordered prefix one reply variable. Feasibility of the joint
+leaf conditions means that the adversary can enforce this threshold,
+by the same backward recursion as above. For an inclusion-minimal
+infeasible family, one leaf gives the count immediately. For multiple
+leaves take the feasible reply sets
+in separate copies of the path coordinates, omitting the private
+last reply by projection. Each is nonempty compact convex.
+Their product misses the subspace equating copies of shared prefixes.
+
+Strict separation gives a block normal orthogonal to that subspace.
+Pad the blocks with zeros to obtain columns $a_i$ on the shared
+coordinates. Then $\sum_i a_i=0$ and $\sum_i b_i>0$, where $b_i$
+is the minimum of the local linear form over the corresponding reply
+set. Maximize $\sum_i \lambda_i b_i$ subject to
+$\sum_i\lambda_i a_i=0$, $\sum_i\lambda_i=1$ and $\lambda_i\ge0$.
+Uniform weights give a positive value. A maximizing vertex must
+use every leaf, since a positive objective already proves inconsistency
+on its support. The supported kernel is one-dimensional, since a second
+independent kernel vector would allow a nonzero perturbation preserving
+normalization. Thus the columns form a circuit. Each column is supported
+on a chain of at most $k$ proper prefixes, so the matrix has dual
+tree-depth at most $k$. The cited circuit and depth results
+\cite{kardos,chan} imply a bound of $2^k$ leaves. This explains a
+prior route to the count. The interval proof additionally constructs
+the two-continuation form and works at the exact threshold without
+compactness.
+
+\subsection*{Formal scope and reproducibility}
+The companion Lean project uses real records, finite menus and
+$k+1$ readings. The seven statements in namespace \ttt{Recovery}
+have the following correspondence.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Mathematical content\\
+\midrule
+\ttt{decoder} & Equivalence of \eqref{eq:diam} and scalar estimation\\
+\ttt{attainment} & Lemma~\ref{lem:closed} for feasible nonnegative radii\\
+\ttt{compress} & Binary feasibility at each radius\\
+\ttt{compressionAndPrice} & Counts, fixed simulation and the legal path bound\\
+\ttt{oneLess} & Unrestricted fixed budget $M-1$\\
+\ttt{sharp} & Convexity, library and all four minima in \eqref{eq:prices}\\
+\ttt{support} & Distinct paths and complete label use inside any winning menus\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal feasibility predicate implements backward induction.
+The identification with unrestricted transcript algorithms, the
+padding convention, compactness of the examples, the conversion to
+mass coordinates and the circuit comparison are written arguments.
+The proof of averaging in Lean uses repeated half-sums on the complete
+binary plan.
+
+\newpage
+\subsection*{Independent finite checks}
+For a fixed purchase set $p$ we solve the linear program
+\[
+  \max\{t(x)-t(x'):\ x,x'\in P,\ y_i(x)=y_i(x')\ \text{for all }i\in p\}.
+\]
+It gives twice the fixed radius. The implementation expands each
+root-to-leaf inequality directly in the sensor coordinates. It checks
+a proposed primal point and dual multipliers as rational numbers,
+including equality of their objectives. Solver tolerances therefore play
+no role in accepting a certificate.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$h$ & Sets of size $h$ & Deletions & Full library & Checks & Deletion radii\\
+\midrule
+2 & 3 & 3 & 1 & 21 & $[2,2]$\\
+3 & 35 & 7 & 1 & 129 & $[4/3,4]$\\
+4 & 1,365 & 15 & 1 & 4,143 & $[8/7,8]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each row we use $C_j=N$, $N2^{j+1}$ and $N+2j+1$. The first
+three counts are per coefficient sequence. The last two columns give
+the total across sequences and the observed minimum and maximum
+deletion errors. The 4,293 checks include overlapping budgets at $h=2$.
+A separate control verifies that omitting the common shift in that case
+drops the error of the terminal pair to one. All general proofs are
+independent of these computations.
+
+\paragraph{Research and authorship note.}
+Amos Poznanski directed the research questions and experimental program.
+OpenAI Codex developed the mathematical arguments, Lean formalization,
+checks and manuscript. QFON supplied candidate scoring rules in a separate experiment.
+No learned output is a premise of any theorem. The paper
+makes no priority claim for the general benefit of adaptive information
+or for exponential circuit bounds.
+
+\begin{thebibliography}{9}\small
+\bibitem{novak93}
+E.~Novak.
+\href{https://www.researchgate.net/publication/256196630_Quadrature_Formulas_For_Convex_Classes_of_Functions}{Quadrature formulas for convex classes of functions}.
+In \emph{Numerical Integration IV}, ISNM 112, Birkh\"auser,
+1993, 283--296.
+\bibitem{novak95}
+E.~Novak.
+\href{https://doi.org/10.1006/jath.1995.1025}{Optimal recovery and $n$-widths for convex classes of functions}.
+\emph{J. Approx. Theory} 80 (1995), 390--408.
+\bibitem{knu}
+D.~Krieg, E.~Novak and M.~Ullrich.
+\href{https://www.cambridge.org/core/journals/forum-of-mathematics-sigma/article/on-the-power-of-adaption-and-randomization/3633856556AFDE5A9942452F04CC5D39}{On the power of adaption and randomization}.
+\emph{Forum Math. Sigma} 13 (2025), e152, Section~6.3.
+\bibitem{knu2}
+D.~Krieg, E.~Novak and M.~Ullrich.
+On the power of adaption and randomization 2. Non-symmetric convex sets.
+\href{https://arxiv.org/abs/2610.33733}{arXiv:2610.33733}, 2026.
+\bibitem{kardos}
+F.~Kardo\v{s}, D.~Kr\'a\v{l}, A.~Liebenau and L.~Mach.
+\href{https://doi.org/10.1016/j.ejc.2016.08.005}{First order convergence of matroids}.
+\emph{Eur. J. Combin.} 59 (2017), 150--168.
+See also \href{https://arxiv.org/abs/1501.06518}{arXiv:1501.06518}, Proposition~3.4.
+\bibitem{chan}
+T.~F.~Chan, J.~W.~Cooper, M.~Kouteck\'y, D.~Kr\'a\v{l} and K.~Pek\'arkov\'a.
+\href{https://doi.org/10.1137/20M1353502}{Matrices of optimal tree-depth and a row-invariant parameterized algorithm for integer programming}.
+\emph{SIAM J. Comput.} 51 (2022), 664--700.
+See \href{https://arxiv.org/abs/1907.06688}{arXiv:1907.06688}, Theorem~1.
+\end{thebibliography}
+\end{document}

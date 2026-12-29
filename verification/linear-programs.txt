@@ -1,0 +1,11 @@
+h=2 constant   fixed=2 (3 subsets)  deletion range=[2,2]  all=1
+h=2 mass       fixed=2 (3 subsets)  deletion range=[2,2]  all=1
+h=2 irregular  fixed=2 (3 subsets)  deletion range=[2,2]  all=1
+h=3 constant   fixed=4 (35 subsets)  deletion range=[4/3,4]  all=1
+h=3 mass       fixed=4 (35 subsets)  deletion range=[4/3,4]  all=1
+h=3 irregular  fixed=4 (35 subsets)  deletion range=[4/3,4]  all=1
+h=4 constant   fixed=8 (1365 subsets)  deletion range=[8/7,8]  all=1
+h=4 mass       fixed=8 (1365 subsets)  deletion range=[8/7,8]  all=1
+h=4 irregular  fixed=8 (1365 subsets)  deletion range=[8/7,8]  all=1
+4293 exact primal and dual certificates passed.
+Negative control passed. Without the shift both terminal readings cost radius 1.
